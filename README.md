@@ -1,6 +1,6 @@
 # Voronoi foam thermal conductivity calculator
 
-A dependency-free browser calculator for anisotropic closed-cell foam: published effective-medium solid/gas conduction along x plus the proposed gray Rosseland P1 radiation model. Includes interactive sliders, direct numerical entry, gas presets, R-value per inch, parameter sweeps, CSV export, and optical diagnostics.
+A dependency-free browser calculator for anisotropic closed-cell foam: published effective-medium solid/gas conduction along x plus the proposed gray Rosseland P1 radiation model. Includes interactive sliders, direct numerical entry, gas presets, R-value per inch, dual-axis parameter sweeps (conductivity on the left, R/in on the right), CSV export, and optical diagnostics.
 
 ## Run locally
 Open `index.html` in any modern browser. No install or server needed.
@@ -21,3 +21,7 @@ Radiation: affine-stretched isotropic wall orientation statistics, uniform wall 
 Default settings: xi=3.2, porosity=96.5%, D_x=100 µm, n=1.5, alpha=60000 m⁻¹, T=300 K, k_gas=0.011 W/(m K), k_polymer=0.235 W/(m K), sample thickness=25 mm. Gas presets are representative values in the cited article, not temperature-dependent correlations.
 
 The gray absorption default is a literature-based solid-polymer extinction proxy, not a formulation-specific measurement of intrinsic PIR absorption.
+
+The parameter sweep uses independent linear y-axes. The dashed green R/in curve uses the right axis and is computed from the total conductivity, including radiation only when enabled. The CSV export already contains `R_per_in`.
+
+Sweeps use logarithmic spacing for aspect ratio, pore size and absorption coefficient; other sweep variables use linear spacing, including gas conductivity starting at zero.
